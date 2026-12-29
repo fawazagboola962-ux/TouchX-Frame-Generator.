@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/TxPage">
+
+    <LinearLayout style="@style/TxColumn">
+
+        <com.touchx.framegen.ui.PanelLayout style="@style/TxPanel">
+
+            <TextView
+                style="@style/TxTitle"
+                android:text="COMPATIBILITY CHECK" />
+
+            <LinearLayout
+                android:id="@+id/system_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <Button
+                android:id="@+id/system_allow"
+                style="@style/TxButton"
+                android:text="ALLOW SHIZUKU" />
+
+            <Button
+                android:id="@+id/system_refresh"
+                style="@style/TxButton"
+                android:text="CHECK AGAIN" />
+        </com.touchx.framegen.ui.PanelLayout>
+    </LinearLayout>
+</ScrollView>

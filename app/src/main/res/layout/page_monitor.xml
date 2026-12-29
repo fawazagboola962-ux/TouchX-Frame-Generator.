@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/TxPage">
+
+    <LinearLayout style="@style/TxColumn">
+
+        <com.touchx.framegen.ui.PanelLayout style="@style/TxPanel">
+
+            <com.touchx.framegen.ui.GaugeView
+                android:id="@+id/gauge"
+                android:layout_width="match_parent"
+                android:layout_height="200dp" />
+
+            <TextView
+                style="@style/TxBody"
+                android:text="Live rate of the TouchX screen only. Use CAPTURE to measure a game." />
+        </com.touchx.framegen.ui.PanelLayout>
+
+        <com.touchx.framegen.ui.PanelLayout style="@style/TxPanel">
+
+            <TextView
+                style="@style/TxTitle"
+                android:text="DISPLAY" />
+
+            <TextView
+                android:id="@+id/monitor_display"
+                style="@style/TxMono" />
+        </com.touchx.framegen.ui.PanelLayout>
+
+        <com.touchx.framegen.ui.PanelLayout style="@style/TxPanel">
+
+            <TextView
+                style="@style/TxTitle"
+                android:text="FRAME PACING" />
+
+            <com.touchx.framegen.ui.FrameGraphView
+                android:id="@+id/monitor_graph"
+                android:layout_width="match_parent"
+                android:layout_height="90dp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/monitor_stats"
+                style="@style/TxMono" />
+        </com.touchx.framegen.ui.PanelLayout>
+    </LinearLayout>
+</ScrollView>

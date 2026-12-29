@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-condensed"
+        android:letterSpacing="0.2"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:text="TOUCHX"
+        android:textColor="@color/red"
+        android:textSize="26sp"
+        android:textStyle="bold|italic" />
+
+    <TextView
+        android:id="@+id/header_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingBottom="6dp"
+        android:textColor="@color/muted"
+        android:textSize="12sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@color/red" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <include
+            android:id="@+id/page_monitor"
+            layout="@layout/page_monitor" />
+
+        <include
+            android:id="@+id/page_capture"
+            layout="@layout/page_capture" />
+
+        <include
+            android:id="@+id/page_tune"
+            layout="@layout/page_tune" />
+
+        <include
+            android:id="@+id/page_lab"
+            layout="@layout/page_lab" />
+
+        <include
+            android:id="@+id/page_system"
+            layout="@layout/page_system" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/tab_monitor"
+            style="@style/TxTab"
+            android:text="MONITOR" />
+
+        <Button
+            android:id="@+id/tab_capture"
+            style="@style/TxTab"
+            android:text="CAPTURE" />
+
+        <Button
+            android:id="@+id/tab_tune"
+            style="@style/TxTab"
+            android:text="TUNE" />
+
+        <Button
+            android:id="@+id/tab_lab"
+            style="@style/TxTab"
+            android:text="LAB" />
+
+        <Button
+            android:id="@+id/tab_system"
+            style="@style/TxTab"
+            android:text="SYSTEM" />
+    </LinearLayout>
+</LinearLayout>

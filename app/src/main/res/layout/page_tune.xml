@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/TxPage">
+
+    <LinearLayout style="@style/TxColumn">
+
+        <com.touchx.framegen.ui.PanelLayout style="@style/TxPanel">
+
+            <TextView
+                style="@style/TxTitle"
+                android:text="RENDER RESOLUTION (SHIZUKU)" />
+
+            <TextView
+                style="@style/TxBody"
+                android:text="Asks Android to render one game at a lower resolution, reducing GPU load. This does not create extra frames, and some games ignore it." />
+
+            <Spinner
+                android:id="@+id/tune_apps"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/tune_90"
+                    style="@style/TxChoice"
+                    android:text="90%" />
+
+                <Button
+                    android:id="@+id/tune_80"
+                    style="@style/TxChoice"
+                    android:text="80%" />
+
+                <Button
+                    android:id="@+id/tune_70"
+                    style="@style/TxChoice"
+                    android:text="70%" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/tune_apply"
+                style="@style/TxButton"
+                android:text="APPLY" />
+
+            <Button
+                android:id="@+id/tune_check"
+                style="@style/TxButton"
+                android:text="CHECK CURRENT SETTING" />
+
+            <Button
+                android:id="@+id/tune_restore"
+                style="@style/TxButton"
+                android:text="RESTORE THIS GAME" />
+
+            <Button
+                android:id="@+id/tune_restore_all"
+                style="@style/TxButton"
+                android:text="RESTORE ALL" />
+        </com.touchx.framegen.ui.PanelLayout>
+
+        <com.touchx.framegen.ui.PanelLayout style="@style/TxPanel">
+
+            <TextView
+                android:id="@+id/tune_status"
+                style="@style/TxBody"
+                android:text="Ready." />
+        </com.touchx.framegen.ui.PanelLayout>
+    </LinearLayout>
+</ScrollView>

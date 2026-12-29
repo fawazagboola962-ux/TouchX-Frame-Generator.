@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/TxPage">
+
+    <LinearLayout style="@style/TxColumn">
+
+        <com.touchx.framegen.ui.PanelLayout style="@style/TxPanel">
+
+            <TextView
+                style="@style/TxTitle"
+                android:text="FRAME GENERATION LAB" />
+
+            <com.touchx.framegen.ui.FrameLabView
+                android:id="@+id/lab_view"
+                android:layout_width="match_parent"
+                android:layout_height="220dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/lab_15"
+                    style="@style/TxChoice"
+                    android:text="15 Hz" />
+
+                <Button
+                    android:id="@+id/lab_20"
+                    style="@style/TxChoice"
+                    android:text="20 Hz" />
+
+                <Button
+                    android:id="@+id/lab_30"
+                    style="@style/TxChoice"
+                    android:text="30 Hz" />
+            </LinearLayout>
+        </com.touchx.framegen.ui.PanelLayout>
+
+        <com.touchx.framegen.ui.PanelLayout style="@style/TxPanel">
+
+            <TextView
+                style="@style/TxBody"
+                android:text="This works because TouchX knows where its own ball was and where it is now. The cost is one source frame of extra delay. It is a demonstration only and cannot be applied to other games." />
+        </com.touchx.framegen.ui.PanelLayout>
+    </LinearLayout>
+</ScrollView>

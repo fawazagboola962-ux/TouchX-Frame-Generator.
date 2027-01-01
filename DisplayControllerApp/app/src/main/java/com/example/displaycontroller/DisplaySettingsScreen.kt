@@ -36,15 +36,30 @@ private const val PREFS = "display_controller"
 private const val KEY_MODE = "refresh_mode"
 
 class MainActivity : ComponentActivity() {
+    private lateinit var shizuku: ShizukuGateway
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        shizuku = ShizukuGateway(this)
+        shizuku.start()
         setContent {
             MaterialTheme(colorScheme = darkColorScheme()) {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    DisplaySettingsScreen(activity = this)
+                    DisplaySettingsScreen(activity = this, shizuku = shizuku)
                 }
             }
         }
+    }
+
+    // The user may have just started Shizuku or changed its permission.
+    override fun onResume() {
+        super.onResume()
+        shizuku.refresh()
+    }
+
+    override fun onDestroy() {
+        shizuku.stop()
+        super.onDestroy()
     }
 }
 
@@ -57,7 +72,7 @@ enum class RefreshRateMode(val label: String, val subtitle: String, val hz: Floa
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DisplaySettingsScreen(activity: Activity) {
+fun DisplaySettingsScreen(activity: Activity, shizuku: ShizukuGateway) {
     val context = LocalContext.current
     val supportedRates = remember { getSupportedRefreshRates(activity) }
     val prefs = remember { context.getSharedPreferences(PREFS, Context.MODE_PRIVATE) }
@@ -107,6 +122,8 @@ fun DisplaySettingsScreen(activity: Activity) {
                 }
             }
 
+            ShizukuCard(shizuku)
+
             SectionHeader(Icons.Default.Speed, "Refresh Rate")
 
             ElevatedCard(modifier = Modifier.fillMaxWidth()) {
@@ -144,11 +161,15 @@ fun DisplaySettingsScreen(activity: Activity) {
                 }
             }
 
-            CommandCard(
+            val hz = selectedMode.hz
+            PhoneWideCard(
+                shizuku = shizuku,
                 title = "Apply to the whole phone",
-                note = "Your choice above affects this app only. For every app, run this from a " +
-                    "computer with USB debugging on. Some manufacturers ignore it.",
-                command = refreshCommand(selectedMode)
+                note = "Your choice above affects this app only until you apply it here. " +
+                    "Some manufacturers ignore this setting.",
+                button = if (hz == null) "Reset phone to default" else "Apply ${hz.roundToInt()} Hz",
+                command = refreshCommand(selectedMode),
+                call = { if (hz == null) it.resetRefreshRate() else it.setRefreshRate(hz) }
             )
 
             SectionHeader(Icons.Default.TouchApp, "Touch")
@@ -192,10 +213,14 @@ fun DisplaySettingsScreen(activity: Activity) {
                 }
             }
 
-            CommandCard(
+            val speed = pointerSpeed.roundToInt()
+            PhoneWideCard(
+                shizuku = shizuku,
                 title = "Set this pointer speed",
-                note = "Run from a computer with USB debugging on.",
-                command = "adb shell settings put system pointer_speed ${pointerSpeed.roundToInt()}"
+                note = "Applies to a connected mouse or trackpad.",
+                button = "Apply speed $speed",
+                command = "adb shell settings put system pointer_speed $speed",
+                call = { it.setPointerSpeed(speed) }
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -219,6 +244,62 @@ private fun SectionHeader(icon: ImageVector, title: String) {
             color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.SemiBold
         )
+    }
+}
+
+@Composable
+private fun ShizukuCard(shizuku: ShizukuGateway) {
+    val status = shizuku.status
+    ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text("Shizuku: ${status.label}", style = MaterialTheme.typography.titleSmall)
+            Text(status.help, style = MaterialTheme.typography.bodySmall)
+            if (status == ShizukuGateway.Status.NEEDS_PERMISSION) {
+                Button(onClick = { shizuku.requestPermission() }) { Text("Allow Shizuku") }
+            } else if (status == ShizukuGateway.Status.NOT_RUNNING ||
+                status == ShizukuGateway.Status.UNSUPPORTED
+            ) {
+                Button(onClick = { shizuku.openShizuku() }) { Text("Open Shizuku") }
+            }
+        }
+    }
+}
+
+/** A button when Shizuku is connected, otherwise the ADB command for a computer. */
+@Composable
+private fun PhoneWideCard(
+    shizuku: ShizukuGateway,
+    title: String,
+    note: String,
+    button: String,
+    command: String,
+    call: (IDisplayService) -> String
+) {
+    if (shizuku.status != ShizukuGateway.Status.READY) {
+        CommandCard(title, "Without Shizuku, run this from a computer with USB debugging on.", command)
+        return
+    }
+    // Keyed on the command so an old result disappears when the choice changes.
+    var result by remember(command) { mutableStateOf("") }
+    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(note, style = MaterialTheme.typography.bodySmall)
+            Button(
+                onClick = {
+                    result = "Working..."
+                    shizuku.run(call) { result = it }
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text(button) }
+            if (result.isNotEmpty()) Text(result, style = MaterialTheme.typography.bodySmall)
+        }
     }
 }
 

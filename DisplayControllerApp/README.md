@@ -7,7 +7,8 @@
 
 ## What the app does
 - Refresh rate: requests the chosen rate for this app's window.
-- Phone-wide refresh rate and pointer speed: shows the ADB command to run from a computer.
+- Phone-wide refresh rate and pointer speed: applied through Shizuku. Without Shizuku,
+  shows the ADB command to run from a computer.
 - Screen protector mode: opens Display settings.
 
 ## Changes from the original single file
